@@ -81,3 +81,13 @@ export function resolveShared(
   );
   return { status: "resolved", jobs: next, payout, path: input.path };
 }
+
+/** How many jobs are still unresolved. */
+export function openJobCount(jobs: readonly Job[]): number {
+  return jobs.filter((j) => !j.resolved).length;
+}
+
+/** How many jobs have already resolved (either path). */
+export function resolvedJobCount(jobs: readonly Job[]): number {
+  return jobs.filter((j) => j.resolved).length;
+}
