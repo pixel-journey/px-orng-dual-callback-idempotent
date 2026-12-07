@@ -102,3 +102,8 @@ export function isAllResolved(jobs: readonly Job[]): boolean {
 export function isEmptyJobs(jobs: readonly Job[]): boolean {
   return jobs.length === 0;
 }
+
+/** True when at least one job is still unresolved. */
+export function hasOpenJobs(jobs: readonly Job[]): boolean {
+  return openJobCount(jobs) > 0;
+}
