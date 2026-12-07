@@ -91,3 +91,9 @@ export function openJobCount(jobs: readonly Job[]): number {
 export function resolvedJobCount(jobs: readonly Job[]): number {
   return jobs.filter((j) => j.resolved).length;
 }
+
+/** True when every job has resolved once (false on an empty list). */
+export function isAllResolved(jobs: readonly Job[]): boolean {
+  if (jobs.length === 0) return false;
+  return openJobCount(jobs) === 0;
+}
