@@ -97,3 +97,8 @@ export function isAllResolved(jobs: readonly Job[]): boolean {
   if (jobs.length === 0) return false;
   return openJobCount(jobs) === 0;
 }
+
+/** True when no jobs have been opened. */
+export function isEmptyJobs(jobs: readonly Job[]): boolean {
+  return jobs.length === 0;
+}
