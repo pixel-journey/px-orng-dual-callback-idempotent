@@ -107,3 +107,8 @@ export function isEmptyJobs(jobs: readonly Job[]): boolean {
 export function hasOpenJobs(jobs: readonly Job[]): boolean {
   return openJobCount(jobs) > 0;
 }
+
+/** True when at least one job has already resolved. No broadcast. */
+export function hasAnyResolved(jobs: readonly Job[]): boolean {
+  return resolvedJobCount(jobs) > 0;
+}
