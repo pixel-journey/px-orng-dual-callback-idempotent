@@ -5,6 +5,8 @@
 > **Catalog:** `px-contract-examples-vault` (private index; not this public course)  
 > **Path:** `px-contract-examples-vault` (private index; not this public course)
 
+Only the first eight hex digits choose the payout. A tail of `f` digits does not flip an even word, and a later odd callback does not rewrite `19600`. [FIRST-EIGHT.md](FIRST-EIGHT.md).
+
 **Goal:** Teach **one shared resolver** for `randnotify` and legacy `receiverand` so a **second callback does not change payout**.
 
 **Code under test:** `npm test` (unit + multi-job composition). Does not call `orng.wax`. Entropy is a stand-in for resolve order, not chain RNG.
