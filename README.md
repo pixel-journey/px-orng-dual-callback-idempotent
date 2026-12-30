@@ -36,3 +36,16 @@ npm test
 ```
 
 MIT — Pixel Journey
+
+
+## C++ Smart Contract (`contracts/src/px_orng_dual.cpp`)
+
+This repository now includes a compiling Antelope / WAX C++17 contract (`px_orng_dual`) built deterministically in CI via `waxteam/cdt:v5.0.3wax02-v4.1.0`.
+
+- **Status**: Educational example — not deployed on WAX mainnet and not audited.
+- **Single-resolution guarantee**: Both `receiverand` (`require_auth("orng.wax"_n)`) and `on_randnotify` (`get_first_receiver() == "orng.wax"_n` + `dapp == get_self()`) delegate to `resolve_once()`, which checks `!it->resolved` and records `resolved_via` so a job can never be settled twice.
+
+### Read More
+
+- [WAX RNG (`orng.wax`) Tutorial](https://docs.wax.io/build/tutorials/create-wax-rng-smart-contract/rng_sample)
+- [WAX ORNG Repository](https://github.com/worldwide-asset-exchange/wax-orng)
